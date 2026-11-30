@@ -10,6 +10,27 @@ export const metadata: Metadata = {
   title: "Kenya & Uganda Airport Transfers | SafariSoul",
   description:
     "Book airport transfers from JKIA in Nairobi and Entebbe with SafariSoul. Choose your vehicle, calculate Kenya fares, or request a custom quote for Uganda.",
+  openGraph: {
+    title: "Kenya & Uganda Airport Transfers | SafariSoul",
+    description:
+      "Book airport transfers from JKIA in Nairobi and Entebbe with SafariSoul. Choose your vehicle, calculate Kenya fares, or request a custom quote for Uganda.",
+    url: "https://airport.safarisoul.africa/",
+    siteName: "SafariSoul",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kenya & Uganda Airport Transfers | SafariSoul",
+    description:
+      "Book airport transfers from JKIA in Nairobi and Entebbe with SafariSoul. Choose your vehicle, calculate Kenya fares, or request a custom quote for Uganda.",
+    images: [
+      {
+        url: "https://airport.safarisoul.africa/opengraph-image.png",
+        alt: "SafariSoul airport transfers in Kenya and Uganda",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
