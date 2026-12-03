@@ -14,11 +14,44 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+const businessStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://airport.safarisoul.africa/#organization",
+      name: "SafariSoul",
+      url: "https://airport.safarisoul.africa/",
+      description:
+        "Airport transfer and chauffeur services in Kenya and Uganda.",
+      email: "info@safarisoul.africa",
+      telephone: ["+254792485814", "+256705530039"],
+    },
+    {
+      "@type": "TaxiService",
+      "@id": "https://airport.safarisoul.africa/#airport-transfers",
+      name: "SafariSoul Airport Transfers",
+      url: "https://airport.safarisoul.africa/",
+      provider: { "@id": "https://airport.safarisoul.africa/#organization" },
+      areaServed: [
+        { "@type": "Country", name: "Kenya" },
+        { "@type": "Country", name: "Uganda" },
+      ],
+    },
+  ],
+};
+
 export default async function Page() {
   const kesToUsd = await getKesToUsdRate();
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <TopBar />
       <Header />
       <main>
